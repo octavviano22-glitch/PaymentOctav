@@ -1,0 +1,146 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Store</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .container{
+      width:90%;
+      max-width:400px;
+      background:#1e293b;
+      padding:20px;
+      border-radius:20px;
+      box-shadow:0 0 20px rgba(0,0,0,0.4);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    .payment-box{
+      background:#334155;
+      padding:15px;
+      border-radius:15px;
+      margin-bottom:20px;
+      text-align:center;
+    }
+
+    .payment-box img{
+      width:220px;
+      border-radius:10px;
+      margin-top:10px;
+    }
+
+    .title{
+      font-size:20px;
+      font-weight:bold;
+      margin-bottom:10px;
+    }
+
+    .number{
+      background:#0f172a;
+      padding:10px;
+      border-radius:10px;
+      margin-top:10px;
+      word-break:break-all;
+    }
+
+    button{
+      margin-top:10px;
+      background:#22c55e;
+      color:white;
+      border:none;
+      padding:10px 15px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    button:hover{
+      background:#16a34a;
+    }
+
+    .footer{
+      text-align:center;
+      font-size:13px;
+      color:#cbd5e1;
+      margin-top:10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>PAYMENT</h1>
+
+    <!-- QRIS -->
+    <div class="payment-box">
+      <div class="title">QRIS</div>
+
+      <!-- GANTI qris.jpg DENGAN FOTO QRIS KAMU -->
+      <img src="qris.jpg" alt="QRIS">
+
+      <br>
+      <button onclick="alert('Silakan scan QRIS')">
+        Scan QRIS
+      </button>
+    </div>
+
+    <!-- DANA -->
+    <div class="payment-box">
+      <div class="title">DANA</div>
+
+      <div class="number" id="dana">
+        082310248135
+      </div>
+
+      <button onclick="copyText('dana')">
+        Salin Nomor
+      </button>
+    </div>
+
+    <!-- SeaBank -->
+    <div class="payment-box">
+      <div class="title">SeaBank</div>
+
+      <div class="number" id="seabank">
+        901031786190
+      </div>
+
+      <button onclick="copyText('seabank')">
+        Salin Rekening
+      </button>
+    </div>
+
+    <div class="footer">
+      © Payment By Kamu
+    </div>
+  </div>
+
+  <script>
+    function copyText(id){
+      const text = document.getElementById(id).innerText;
+
+      navigator.clipboard.writeText(text);
+
+      alert("Berhasil disalin: " + text);
+    }
+  </script>
+
+</body>
+</html>
